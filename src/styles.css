@@ -1,0 +1,274 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-hover: var(--sidebar-hover);
+
+  --shadow-card: 0 1px 2px oklch(0.2 0.05 260 / 0.05), 0 8px 24px oklch(0.2 0.05 260 / 0.06);
+  --shadow-elevated: 0 4px 12px oklch(0.2 0.05 260 / 0.1), 0 24px 48px oklch(0.2 0.05 260 / 0.12);
+  --shadow-glow: 0 0 0 4px oklch(0.55 0.18 258 / 0.15);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Professional blue / white / dark gray */
+  --background: oklch(0.985 0.003 240);
+  --foreground: oklch(0.2 0.02 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 260);
+  --primary: oklch(0.42 0.15 258);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(0.95 0.03 258);
+  --secondary: oklch(0.96 0.01 258);
+  --secondary-foreground: oklch(0.28 0.04 260);
+  --muted: oklch(0.965 0.005 258);
+  --muted-foreground: oklch(0.5 0.02 260);
+  --accent: oklch(0.55 0.18 258);
+  --accent-foreground: oklch(1 0 0);
+  --success: oklch(0.65 0.16 155);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.78 0.15 75);
+  --danger: oklch(0.6 0.22 27);
+  --danger-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0.01 258);
+  --input: oklch(0.94 0.008 258);
+  --ring: oklch(0.55 0.18 258);
+
+  --sidebar: oklch(0.22 0.03 258);
+  --sidebar-foreground: oklch(0.95 0.01 258);
+  --sidebar-hover: oklch(0.28 0.05 258);
+}
+
+.dark {
+  --background: oklch(0.16 0.02 260);
+  --foreground: oklch(0.95 0.01 258);
+  --card: oklch(0.21 0.025 260);
+  --card-foreground: oklch(0.95 0.01 258);
+  --primary: oklch(0.65 0.18 258);
+  --primary-foreground: oklch(0.12 0.02 260);
+  --primary-soft: oklch(0.28 0.06 258);
+  --secondary: oklch(0.25 0.03 260);
+  --secondary-foreground: oklch(0.95 0.01 258);
+  --muted: oklch(0.24 0.025 260);
+  --muted-foreground: oklch(0.68 0.02 258);
+  --accent: oklch(0.68 0.18 258);
+  --accent-foreground: oklch(0.12 0.02 260);
+  --success: oklch(0.72 0.16 155);
+  --warning: oklch(0.82 0.15 75);
+  --danger: oklch(0.68 0.22 27);
+  --border: oklch(0.3 0.02 260);
+  --input: oklch(0.28 0.02 260);
+  --ring: oklch(0.68 0.18 258);
+
+  --sidebar: oklch(0.13 0.02 260);
+  --sidebar-foreground: oklch(0.92 0.01 258);
+  --sidebar-hover: oklch(0.22 0.03 258);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { letter-spacing: -0.02em; }
+  code, pre, .mono { font-family: var(--font-mono); }
+  input, select, textarea, button { font-family: inherit; }
+  ::selection { background: var(--color-primary); color: var(--color-primary-foreground); }
+}
+
+@utility container-page {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* Buttons */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.18s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+@utility btn-primary {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  box-shadow: var(--shadow-card);
+}
+@utility btn-outline {
+  background: var(--color-card);
+  color: var(--color-foreground);
+  border-color: var(--color-border);
+}
+@utility btn-ghost {
+  background: transparent;
+  color: var(--color-foreground);
+}
+@utility btn-danger {
+  background: var(--color-danger);
+  color: var(--color-danger-foreground);
+}
+@utility btn-success {
+  background: var(--color-success);
+  color: var(--color-success-foreground);
+}
+
+/* Inputs */
+@utility input-field {
+  width: 100%;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+/* Card */
+@utility card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+@utility card-hover {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Table */
+@utility table-pro {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+/* Hover states (regular CSS below can safely reference these utilities) */
+.btn { user-select: none; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-primary:hover { background: var(--color-accent); box-shadow: var(--shadow-elevated); }
+.btn-outline:hover { background: var(--color-muted); border-color: var(--color-primary); color: var(--color-primary); }
+.btn-ghost:hover { background: var(--color-muted); }
+.btn-danger:hover { filter: brightness(1.08); }
+.btn-success:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.card-hover:hover { transform: translateY(-2px); box-shadow: var(--shadow-elevated); }
+.input-field:focus { outline: none; border-color: var(--color-ring); box-shadow: var(--shadow-glow); }
+.input-field::placeholder { color: var(--color-muted-foreground); }
+
+.table-pro th {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+  background: var(--color-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+.table-pro td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-foreground);
+}
+.table-pro tbody tr { transition: background 0.15s; }
+.table-pro tbody tr:hover { background: var(--color-muted); }
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+.badge-success { background: color-mix(in oklab, var(--color-success) 15%, transparent); color: var(--color-success); }
+.badge-warning { background: color-mix(in oklab, var(--color-warning) 20%, transparent); color: oklch(0.5 0.15 75); }
+.badge-danger  { background: color-mix(in oklab, var(--color-danger) 15%, transparent);  color: var(--color-danger); }
+
+.dark .badge-warning { color: var(--color-warning); }
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: fadeInUp 0.35s ease-out both; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.hero-gradient {
+  background: linear-gradient(135deg,
+    oklch(0.42 0.15 258) 0%,
+    oklch(0.55 0.18 258) 55%,
+    oklch(0.62 0.15 240) 100%);
+}
+.dark .hero-gradient {
+  background: linear-gradient(135deg,
+    oklch(0.28 0.1 258) 0%,
+    oklch(0.38 0.15 258) 55%,
+    oklch(0.32 0.12 240) 100%);
+}
+
+/* Print (invoice) */
+@media print {
+  @page { margin: 12mm; }
+  body { background: white !important; color: black !important; }
+  .no-print { display: none !important; }
+  .print-area { box-shadow: none !important; border: none !important; }
+}
